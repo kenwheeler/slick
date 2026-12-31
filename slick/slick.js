@@ -1603,6 +1603,11 @@ Licensed under the MIT License. See LICENSE file for details.
 
         }
 
+        if (_.slideCount <= _.options.slidesToShow) {
+            loadImages(_.$slider.find('.slick-slide'));
+            return;
+        }
+
         if (_.options.centerMode === true) {
             if (_.options.infinite === true) {
                 rangeStart = _.currentSlide + (_.options.slidesToShow / 2 + 1);
@@ -1638,10 +1643,6 @@ Licensed under the MIT License. See LICENSE file for details.
 
         loadImages(loadRange);
 
-        if (_.slideCount <= _.options.slidesToShow) {
-            cloneRange = _.$slider.find('.slick-slide');
-            loadImages(cloneRange);
-        } else
         if (_.currentSlide >= _.slideCount - _.options.slidesToShow) {
             cloneRange = _.$slider.find('.slick-cloned').slice(0, _.options.slidesToShow);
             loadImages(cloneRange);
